@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#0b1020;font-family:Segoe UI,Roboto,Arial,sans-serif;color:#e5e7eb">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#0b1020"><tr><td align="center" style="padding:24px 12px">
+<table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%">
+  <tr><td style="padding:8px 4px 18px">
+    <div style="font-size:12px;letter-spacing:3px;color:#22d3ee;font-weight:700">APEX MIND</div>
+    <div style="font-size:22px;font-weight:700;color:#fff;margin-top:4px">Good morning{% if b.user %}, {{ b.user }}{% endif %}</div>
+    <div style="font-size:13px;color:#94a3b8">{{ date }}{% if b.weather.t_max %} · {{ b.weather.condition }}, {{ b.weather.t_min|round|int }}–{{ b.weather.t_max|round|int }}°C, rain {{ b.weather.rain_prob }}%{% endif %}</div>
+  </td></tr>
+  <tr><td style="background:#111833;border:1px solid #1f2a4d;border-radius:14px;padding:16px 18px">
+    <div style="font-size:11px;letter-spacing:2px;color:#a78bfa;font-weight:700">TODAY IN 30 SECONDS</div>
+    <div style="font-size:15px;line-height:1.55;color:#f1f5f9;margin-top:6px">{{ b.headline }}</div>
+  </td></tr>
+  <tr><td style="height:14px"></td></tr>
+  {% for c in b.cards[:8] %}
+  {% set col = {'SWITCH':'#f43f5e','EXIT':'#f43f5e','REVIEW':'#f43f5e','PATCH':'#f43f5e','TRIM':'#f59e0b','CAUTION':'#f59e0b','PREPARE':'#f59e0b','AVOID':'#f59e0b','ADD':'#10b981','APPLY':'#10b981','ADOPT':'#10b981','GO':'#10b981','TRY':'#22d3ee','PLAN':'#22d3ee'}.get(c.action, '#64748b') %}
+  <tr><td style="background:#111833;border:1px solid #1f2a4d;border-left:4px solid {{ col }};border-radius:12px;padding:12px 16px">
+    <div style="font-size:11px;font-weight:700;color:{{ col }};letter-spacing:1px">{{ c.type|upper }} · {{ (c.confidence*100)|round|int }}% CONFIDENCE</div>
+    <div style="font-size:16px;font-weight:700;color:#fff;margin:3px 0">{{ c.title }}</div>
+    <div style="font-size:13px;color:#cbd5e1">{{ c.summary }}</div>
+    {% if c.reasons %}<ul style="margin:6px 0 0 16px;padding:0;font-size:12.5px;color:#94a3b8">{% for r in c.reasons[:3] %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+    {% if c.evidence %}<div style="font-size:11.5px;margin-top:6px">{% for e in c.evidence[:2] %}<a href="{{ e.url }}" style="color:#22d3ee;text-decoration:none">↗ {{ e.title[:70] }}</a><br>{% endfor %}</div>{% endif %}
+  </td></tr>
+  <tr><td style="height:10px"></td></tr>
+  {% endfor %}
+  {% if b.developing %}
+  <tr><td style="padding:14px 4px 6px;font-size:12px;letter-spacing:2px;color:#a78bfa;font-weight:700">DEVELOPING STORIES · WHAT MAY HAPPEN NEXT</td></tr>
+  {% for d in b.developing[:4] %}
+  <tr><td style="background:#111833;border:1px solid #1f2a4d;border-radius:12px;padding:12px 16px">
+    <div style="font-size:15px;font-weight:700;color:#fff">{{ d.title }}</div>
+    {% if d.cause_effect %}<div style="font-size:12.5px;color:#fbbf24;margin-top:3px">{{ d.cause_effect }}</div>{% endif %}
+    <div style="font-size:13px;color:#cbd5e1;margin-top:4px">{{ d.top.scenario }} — <b>{{ ((d.top.likelihood or 0)*100)|round|int }}%</b> ({{ d.top.horizon }})</div>
+  </td></tr><tr><td style="height:8px"></td></tr>
+  {% endfor %}{% endif %}
+  {% for sec in b.sections %}
+  <tr><td style="padding:16px 4px 6px;font-size:12px;letter-spacing:2px;color:#22d3ee;font-weight:700">{{ sec.category|upper }}</td></tr>
+  <tr><td style="background:#111833;border:1px solid #1f2a4d;border-radius:12px;padding:6px 16px">
+    {% for s in sec.stories[:5] %}
+    <div style="padding:9px 0;{% if not loop.last %}border-bottom:1px solid #1f2a4d{% endif %}">
+      <a href="{{ s.url }}" style="font-size:14px;font-weight:600;color:#f1f5f9;text-decoration:none">{{ s.title }}</a>
+      <div style="font-size:12.5px;color:#94a3b8;margin-top:2px">{{ s.tldr }}</div>
+      {% if s.why_it_matters %}<div style="font-size:12px;color:#a78bfa;margin-top:2px">→ {{ s.why_it_matters }}</div>{% endif %}
+      <div style="font-size:11px;color:#64748b;margin-top:2px">{{ s.cred_label }} {{ s.credibility }}/100 · {{ s.source_count }} source{% if s.source_count != 1 %}s{% endif %}</div>
+    </div>
+    {% endfor %}
+  </td></tr>
+  {% endfor %}
+  {% if b.flagged %}
+  <tr><td style="padding:16px 4px 6px;font-size:12px;letter-spacing:2px;color:#f43f5e;font-weight:700">⚠ FILTERED OUT AS LIKELY FALSE / MISLEADING</td></tr>
+  <tr><td style="background:#1a1023;border:1px solid #3b1d33;border-radius:12px;padding:8px 16px;font-size:12.5px;color:#fda4af">
+    {% for s in b.flagged[:5] %}<div style="padding:4px 0">{{ s.title }} <span style="color:#64748b">({{ s.credibility }}/100)</span></div>{% endfor %}
+  </td></tr>{% endif %}
+  <tr><td style="padding:18px 4px;font-size:11px;color:#64748b;line-height:1.6">
+    Read {{ b.stats.headlines }} headlines from {{ b.stats.outlets }} outlets · {{ b.stats.stories }} unique stories · {{ b.stats.flagged }} filtered · {{ b.stats.decisions }} decisions.<br>
+    {{ b.disclaimer }}
+  </td></tr>
+</table></td></tr></table></body></html>

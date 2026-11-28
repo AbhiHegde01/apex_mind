@@ -1,0 +1,83 @@
+# News feeds Scout reads every run. category = default category before the Distiller re-classifies.
+feeds:
+  # --- India / national
+  - {name: The Hindu – National, url: "https://www.thehindu.com/news/national/feeder/default.rss", category: India}
+  - {name: Indian Express – India, url: "https://indianexpress.com/section/india/feed/", category: India}
+  - {name: NDTV – Top Stories, url: "https://feeds.feedburner.com/ndtvnews-top-stories", category: India}
+  - {name: Times of India – Top, url: "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", category: India}
+  # --- Bengaluru (local: commute, civic, weather)
+  - {name: The Hindu – Bengaluru, url: "https://www.thehindu.com/news/cities/bangalore/feeder/default.rss", category: Bengaluru}
+  - {name: Indian Express – Bengaluru, url: "https://indianexpress.com/section/cities/bangalore/feed/", category: Bengaluru}
+  - {name: Times of India – Bengaluru, url: "https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms", category: Bengaluru}
+  # --- World
+  - {name: BBC – World, url: "https://feeds.bbci.co.uk/news/world/rss.xml", category: World}
+  - {name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml", category: World}
+  - {name: The Guardian – World, url: "https://www.theguardian.com/world/rss", category: World}
+  - {name: The Hindu – International, url: "https://www.thehindu.com/news/international/feeder/default.rss", category: World}
+  # --- Markets / business
+  - {name: Economic Times – Markets, url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms", category: Markets}
+  - {name: Economic Times – Top, url: "https://economictimes.indiatimes.com/rssfeedstopstories.cms", category: Markets}
+  - {name: LiveMint – Markets, url: "https://www.livemint.com/rss/markets", category: Markets}
+  - {name: LiveMint – Companies, url: "https://www.livemint.com/rss/companies", category: Markets}
+  - {name: Moneycontrol – Latest, url: "https://www.moneycontrol.com/rss/latestnews.xml", category: Markets}
+  - {name: Moneycontrol – Business, url: "https://www.moneycontrol.com/rss/business.xml", category: Markets}
+  - {name: Business Standard – Markets, url: "https://www.business-standard.com/rss/markets-106.rss", category: Markets}
+  - {name: The Hindu – Business, url: "https://www.thehindu.com/business/feeder/default.rss", category: Markets}
+  - {name: BBC – Business, url: "https://feeds.bbci.co.uk/news/business/rss.xml", category: Markets}
+  # --- Tech
+  - {name: TechCrunch, url: "https://techcrunch.com/feed/", category: Tech}
+  - {name: The Verge, url: "https://www.theverge.com/rss/index.xml", category: Tech}
+  - {name: Ars Technica, url: "https://feeds.arstechnica.com/arstechnica/index", category: Tech}
+  - {name: BBC – Technology, url: "https://feeds.bbci.co.uk/news/technology/rss.xml", category: Tech}
+  # --- Sports
+  - {name: ESPNcricinfo, url: "https://www.espncricinfo.com/rss/content/story/feeds/0.xml", category: Sports}
+  - {name: BBC – Sport, url: "https://feeds.bbci.co.uk/sport/rss.xml", category: Sports}
+  - {name: The Hindu – Sport, url: "https://www.thehindu.com/sport/feeder/default.rss", category: Sports}
+  # --- Science / health
+  - {name: The Hindu – Sci-Tech, url: "https://www.thehindu.com/sci-tech/feeder/default.rss", category: Science}
+
+# Feeds used only by the Tech Radar agent
+tech_feeds:
+  - {name: OpenAI News, url: "https://openai.com/news/rss.xml"}
+  - {name: Google AI Blog, url: "https://blog.google/technology/ai/rss/"}
+  - {name: Hugging Face Blog, url: "https://huggingface.co/blog/feed.xml"}
+  - {name: GitHub Blog, url: "https://github.blog/feed/"}
+  - {name: AWS News Blog, url: "https://aws.amazon.com/blogs/aws/feed/"}
+  - {name: MIT Technology Review, url: "https://www.technologyreview.com/feed/"}
+  - {name: InfoQ, url: "https://feed.infoq.com/"}
+
+arxiv_categories: [cs.AI, cs.LG, cs.CL, cs.SE]
+
+# Source reputation 0-100 used by the Verifier (unknown domains default to 55).
+reputation:
+  thehindu.com: 88
+  indianexpress.com: 85
+  ndtv.com: 78
+  feedburner.com: 78
+  timesofindia.indiatimes.com: 74
+  economictimes.indiatimes.com: 82
+  livemint.com: 84
+  moneycontrol.com: 78
+  business-standard.com: 85
+  bbc.co.uk: 90
+  bbc.com: 90
+  aljazeera.com: 80
+  theguardian.com: 86
+  reuters.com: 92
+  apnews.com: 92
+  techcrunch.com: 80
+  theverge.com: 78
+  arstechnica.com: 84
+  espncricinfo.com: 88
+  deccanherald.com: 80
+  news.google.com: 60
+  pib.gov.in: 90
+  rbi.org.in: 95
+  sebi.gov.in: 95
+  nseindia.com: 95
+  bseindia.com: 95
+  # known satire / unreliable
+  theonion.com: 5
+  fauxy.com: 5
+  thefauxy.com: 5
+  babylonbee.com: 5
